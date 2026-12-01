@@ -112,6 +112,22 @@ nav.onglets svg{width:24px;height:24px}
 .bio[aria-pressed="true"]{background:var(--vert);color:#fff}
 .bio[aria-pressed="true"]::before{content:"✓ "}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px}.sugg:empty{display:none}
+.micro{flex:0 0 52px;min-height:48px;border-radius:14px;border:1.5px solid var(--champ-bord);background:var(--champ);color:var(--violet-t);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.micro.ecoute{background:var(--rouge);border-color:var(--rouge);color:#fff;animation:ecoute 1s ease-in-out infinite}
+@keyframes ecoute{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.micro.ecoute{animation:none}}
+.sansmicro .micro{display:none}
+.matchoix{display:flex;flex-direction:column;gap:8px}
+.matbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:56px;padding:12px 14px;border-radius:16px;border:1.5px solid #E07B1A;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.matbtn b{font-size:16px;line-height:1.25}
+.matbtn small{font-size:12.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.matbtn.ok{background:var(--vert-l);border-color:var(--vert)}
+.matbtn .conf{font-size:12px;font-weight:800;color:var(--vert-t)}
+.ailleurs{background:var(--violet-l);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ailleurs button{align-self:flex-start;min-height:44px;padding:8px 14px;border-radius:12px;border:none;background:var(--violet);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.indice{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.indice.sur{background:var(--vert-l);color:var(--vert-t)}.indice.prob{background:var(--ambre-l);color:var(--brun)}.indice.choix{background:var(--gris-l);color:var(--gris-t)}
+details.autres summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--violet-t);padding:8px 0;min-height:44px;display:flex;align-items:center}
 .sg{min-height:44px;max-width:100%;padding:0 14px;border-radius:22px;border:1.5px solid var(--violet);background:var(--violet-l);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sg>span{overflow:hidden;text-overflow:ellipsis}.sg b{color:var(--violet-t);font-weight:800}.sg small{font-size:12px;font-weight:700;color:var(--mute)}
 .sg.sg-un{border-width:2px}
@@ -217,10 +233,11 @@ nav.onglets svg{width:24px;height:24px}
     <section class="ecran" id="e-produit" aria-labelledby="t-produit">
       <div class="rangee"><button class="btn btn-contour" style="min-height:44px;width:44px;padding:0" id="btnProdRetour" aria-label="Retour">‹</button><div><div class="muet" id="prodMag"></div><h1 class="titre" id="t-produit" style="font-size:22px">Produit</h1></div></div>
       <div class="carte" id="prodFiche"></div>
-      <label class="champ" for="pMarque">Marque<input type="text" id="pMarque" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
+      <div class="champ"><label for="pMarque" style="font-size:13px;font-weight:700;color:var(--mute)">Marque</label>
+        <div class="rangee" style="gap:8px;align-items:stretch"><input type="text" id="pMarque" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" style="flex:1;min-width:0"><button type="button" class="micro" data-dicter="marque" aria-label="Dicter la marque"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
       <div class="sugg" id="sgMarque" aria-label="Suggestions de marque"></div>
       <div class="champ"><label for="pDenom" style="font-size:13px;font-weight:700;color:var(--mute)">Dénomination (avec poids ou volume)</label>
-        <div class="rangee" style="gap:8px;align-items:stretch"><button type="button" class="bio" id="btnBio" aria-pressed="false" title="Produit bio : ajoute BIO devant la dénomination">BIO</button><input type="text" id="pDenom" autocomplete="off" spellcheck="false" enterkeyhint="done" style="flex:1;min-width:0"></div></div>
+        <div class="rangee" style="gap:8px;align-items:stretch"><button type="button" class="bio" id="btnBio" aria-pressed="false" title="Produit bio : ajoute BIO devant la dénomination">BIO</button><input type="text" id="pDenom" autocomplete="off" spellcheck="false" enterkeyhint="done" style="flex:1;min-width:0"><button type="button" class="micro" data-dicter="denom" aria-label="Dicter la dénomination"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
       <div class="sugg" id="sgDenom" aria-label="Suggestions de dénomination"></div>
       <div class="carte" id="prodMatrice" style="display:none;flex-direction:column;gap:6px"></div>
       <div id="prodAlertes" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -300,7 +317,7 @@ nav.onglets svg{width:24px;height:24px}
 
 <script>
 'use strict';
-var APP_VERSION = '1.8.0';
+var APP_VERSION = '1.9.0';
 /* ======================= stockage (IndexedDB) ======================= */
 var DB = null;
 function ouvrirBase() {
@@ -352,12 +369,18 @@ function initiale(s) { var n = norm(s); return n ? n.charAt(0) : '?'; }
 /* couleur d'un laboratoire : la même partout (analyses, étiquettes, barres), lisible en clair comme en sombre */
 var COUL_LABOS = [['LVA', '#0F8B7A'], ['SCIENSANO', '#5B4BC4'], ['SGS', '#D9661F'], ['EUROFINS', '#C2417A'], ['PRIMORIS', '#3E8E3A'], ['MANG', '#B7791F'], ['PHYTO', '#7A8B1F'], ['LNS', '#2F6FB5'], ['RADIO', '#7A5BB5']];
 var COUL_AUTRES = ['#0E7490', '#9D4EDD', '#B45309', '#BE185D', '#15803D', '#1D4ED8'];
+/* 1.9 : mêmes codes couleur que les plannings Excel (légende « Color Codes Laboratory », CouleurLabo du générateur) */
+var COUL_EXCEL = [
+  [/MA O|MAO/, '#FF00FF'], [/C AL|^LVA ALIM/, '#FF0000'], [/^LLUCS/, '#00FF00'], [/^SEC.*ALIM/, '#A02B93'], [/^PHYTO/, '#00B050'],
+  [/^PICA/, '#00B0F0'], [/^EUROFINS (HAMBURG|NANTES|DE)/, '#747474'], [/^EUROFIN/, '#006600'], [/^ILVO/, '#92D050'],
+  [/^SCIENSANO|^CER$|^CER /, '#0070C0'], [/^SAARLAND/, '#10D2E6'], [/^PROGENUS/, '#0B77A0'], [/^SGS/, '#7030A0'], [/^MANG/, '#993300'],
+  [/^INNOFORM/, '#6E7E8D'], [/^RADIO/, '#084F6A'], [/^T.?V.?$/, '#FF9900'], [/^LNS/, '#AF5525'], [/EAU/, '#002060']
+];
 function couleurLabo(labo) {
-  var k = ' ' + norm(labo) + ' ', i, h = 0;
-  if (!norm(labo)) return '#8A86A6';
-  for (i = 0; i < COUL_LABOS.length; i++) if (k.indexOf(COUL_LABOS[i][0]) >= 0) return COUL_LABOS[i][1];
-  for (i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
-  return COUL_AUTRES[h % COUL_AUTRES.length];
+  var k = norm(labo), i;
+  if (!k) return '#8A86A6';
+  for (i = 0; i < COUL_EXCEL.length; i++) if (COUL_EXCEL[i][0].test(k)) return COUL_EXCEL[i][1];
+  return '#000000';
 }
 function couleurAna(col) { var a = (PACK && PACK.analyses || []).filter(function (x) { return x.col === col; })[0]; return couleurLabo(a ? a.labo : ''); }
 function legendeLabos() {
@@ -1000,11 +1023,13 @@ function ouvrirProduit(existant, code, brouillon) {
   $('btnEnregistrer').textContent = existant ? 'Enregistrer les changements' : 'Ajouter au planning';
   dessinerFiche(); majDenoms(); dessinerAnalyses(); dessinerPhotos();
   SIG = brouillon ? '' : signature();
+  if (!existant && !brouillon && FORM.ean && !FORM.trouve) chercherOFF(FORM.ean);   // 1.9
 }
 function dessinerFiche() {
   var h;
   if (FORM.trouve) h = '<div class="entre"><span class="pastille p-vert">Reconnu dans la base</span>' + (FORM.gs1 && FORM.gs1.textePoids ? '<span class="pastille p-vert">Poids extrait : ' + esc(FORM.gs1.textePoids) + '</span>' : '') + (FORM.gs1 && FORM.gs1.origine ? '<span class="pastille p-gris">' + esc(FORM.gs1.origine) + '</span>' : '') + (FORM.fx ? '<span class="pastille" style="background:#F9ECE7;color:#B35C0A">FoodEx2 ' + esc(FORM.fx) + '</span>' : '') + '</div><div class="muet" style="margin-top:8px">Code ' + esc(FORM.ean) + '. Vérifiez la fiche : DLC et lot ne sont jamais repris.</div>';
   else if (FORM.ean && codeMagasin(FORM.ean)) h = '<span class="pastille p-ambre">Code magasin ' + esc(FORM.ean) + '</span><div class="muet" style="margin-top:8px">Code de balance ou d\'étiquette du magasin : il change d\'un magasin à l\'autre, il ne sert pas à reconnaître le produit. Tapez marque et dénomination, prenez les photos.</div>';
+  else if (FORM.ean && FORM.off) h = '<span class="pastille p-ambre">Trouvé sur Open Food Facts</span><div class="muet" style="margin-top:8px">Code ' + esc(FORM.ean) + ' absent de la base : marque et nom viennent d\'Open Food Facts, vérifiez-les. Le Scanner complétera au bureau.</div>';
   else if (FORM.ean) h = '<span class="pastille p-ambre">Code ' + esc(FORM.ean) + ' inconnu</span><div class="muet" style="margin-top:8px">Tapez marque et dénomination si possible, prenez les photos : le Scanner complétera au bureau.</div>';
   else h = '<span class="pastille p-gris">Sans code-barres</span><div class="muet" style="margin-top:8px">Marque, dénomination et photos suffisent.</div>';
   $('prodFiche').innerHTML = h;
@@ -1038,6 +1063,9 @@ function indexSaisie() {
   if (PACK) {
     (PACK.produits || []).forEach(function (x) { ajM(x[0], 0.2, 0); ajD(x[0], x[1], x[2], 0.2, 0); });
     (PACK.base || []).forEach(function (b) { ajM(b[1], 0.1, 0); ajD(b[1], b[2], b[3], 0.1, 0); });
+    // 1.9 : historique 2023 et suivantes et produits des plannings PC (pack de décembre 2026)
+    (PACK.pcprod || []).forEach(function (x) { ajM(x[0], 0.15, 0); ajD(x[0], x[1], x[3], 0.15, 0); });
+    (PACK.hist || []).forEach(function (h) { ajM(h[3], 0.05, 0); ajD(h[3], h[4], '', 0.05, 0); });
   }
   Object.keys(APPRIS.m).forEach(function (k) { var a = APPRIS.m[k]; ajM(a.v, a.n, a.t); });
   Object.keys(APPRIS.d).forEach(function (k) { var a = APPRIS.d[k]; ajD(a.m, a.v, a.fx, a.n, a.t); });
@@ -1586,8 +1614,147 @@ function reconnaitreMatrice() {
   if (!FORM || !matrices().length || FORM.matChoix) return;
   var l = classerMatrices();
   if (matrices().length === 1) { FORM.matrice = matrices()[0].n; FORM.matAuto = true; return; }
-  if (l.length && l[0].s >= 0.5 && (l.length < 2 || l[0].s - l[1].s >= 0.2)) { FORM.matrice = l[0].m.n; FORM.matAuto = true; }
-  else { FORM.matrice = ''; FORM.matAuto = false; }
+  if (l.length && l[0].s >= 0.5 && (l.length < 2 || l[0].s - l[1].s >= 0.2)) { FORM.matrice = l[0].m.n; FORM.matAuto = true; FORM.matSur = l[0].s >= 1.2; }
+  else { FORM.matrice = ''; FORM.matAuto = false; FORM.matSur = false; }
+}
+
+/* ======================= 1.9 : historique, autres plannings, dictée, Open Food Facts ======================= */
+/* produit déjà connu : plannings PC (planning, FoodEx2) et historique des analyses 2023+ */
+function infoConnu() {
+  if (!FORM || !FORM.denom || !PACK) return null;
+  var d = norm(sansBio(norm(FORM.denom))), m = norm(FORM.marque), pc = null, h = null;
+  (PACK.pcprod || []).forEach(function (x) {
+    var dd = norm(x[1]);
+    if ((dd === d || (d.length >= 8 && proche(x[1], FORM.denom))) && (!m || !x[0] || norm(x[0]) === m)) { if (!pc || (x[4] || 0) > (pc[4] || 0) || dd === d) pc = x; }
+  });
+  var rows = historiqueProduit();
+  rows.forEach(function (r) { if (!h || String(r[1]).split('/').reverse().join('') > String(h[1]).split('/').reverse().join('')) h = r; });
+  if (pc && pc[3] && !FORM.fx) FORM.fx = pc[3];
+  return (pc || h) ? { pc: pc, h: h } : null;
+}
+function texteConnu(c) {
+  if (!c) return '';
+  var t = [];
+  if (c.h) t.push('Déjà prélevé le ' + esc(c.h[1] || String(c.h[0])) + (c.h[2] ? ' chez ' + esc(c.h[2]) : '') + (c.h[7] ? ' · ' + esc(c.h[7]) : ''));
+  if (c.pc) t.push('Planning PC ' + esc(String(c.pc[4] || '')) + ' : ' + esc(c.pc[2] || '?') + (c.pc[3] ? ' · FoodEx2 ' + esc(c.pc[3]) : ''));
+  return '<span class="muet" style="font-size:13px">' + t.join('<br>') + '</span>';
+}
+/* meilleure matrice dans les AUTRES plannings du pack */
+function meilleurAilleurs(scoreIci) {
+  var pls = (PACK && PACK.plannings) || [];
+  if (pls.length < 2 || !FORM.denom) return null;
+  var P = concepts((FORM.denom || '') + ' ' + nomFx(FORM.fx)), best = null, c = infoConnu(), fPC = c && c.pc ? norm(String(c.pc[2]).split(' ')[0]) : '';
+  pls.forEach(function (pl, i) {
+    if (i === PACK.choix) return;
+    var bonus = fPC && norm(pl.feuille.split(' ')[0]) === fPC ? 0.3 : 0;
+    (pl.matrices || []).forEach(function (m) { var s = scoreMatrice(m, P, FORM.fx) + bonus; if (!best || s > best.s) best = { i: i, pl: pl, m: m, s: s }; });
+  });
+  return best && best.s >= 0.5 && best.s > (scoreIci || 0) + 0.2 ? best : null;
+}
+function titreCourt(n) {
+  var t = String(n || '').replace(/\s+/g, ' ').trim(), c = t.search(/[.;(]| - | : /);
+  if (c > 12 && c < 70) t = t.slice(0, c);
+  if (t.length > 60) { t = t.slice(0, 58); t = t.slice(0, t.lastIndexOf(' ') > 30 ? t.lastIndexOf(' ') : 58) + '…'; }
+  return t;
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-passer]'); if (!b || !FORM) return;
+  var p = b.getAttribute('data-passer').split('|'), i = +p[0];
+  choisirPlanning(i); kvEcrire('planning', i);
+  FORM.feuille = PACK.feuille; FORM.ana = {}; FORM.force = []; FORM.matrice = p.slice(1).join('|'); FORM.matChoix = true; FORM.matAuto = false; FORM.matOuvert = false;
+  $('prodMag').textContent = FORM.magasin + ' · ' + PACK.feuille.split(' - ')[0];
+  dessinerAnalyses(); toast('Produit rangé dans ' + PACK.feuille, 3000);
+});
+
+/* dictée : bouton micro à côté de Marque et Dénomination (Chrome Android, Safari iPhone) */
+var RECO = window.SpeechRecognition || window.webkitSpeechRecognition, DICTEE = null;
+if (!RECO) document.documentElement.classList.add('sansmicro');
+function lev(a, b) {
+  if (a === b) return 0; var m = a.length, n = b.length, d = [], i, j;
+  if (!m || !n) return m || n;
+  for (j = 0; j <= n; j++) d[j] = j;
+  for (i = 1; i <= m; i++) { var p = d[0]; d[0] = i; for (j = 1; j <= n; j++) { var t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); p = t; } }
+  return d[n];
+}
+function phon(k) {
+  // squelette sonore : la dictée écrit « barila », « kellogs », « dannone » -> comme la marque connue
+  return k.replace(/ /g, '').replace(/PH/g, 'F').replace(/QU|CK|C(?=[AOU])|Q/g, 'K').replace(/C/g, 'S').replace(/Y/g, 'I').replace(/W/g, 'V').replace(/H/g, '').replace(/Z/g, 'S').replace(/(.)\1+/g, '$1').replace(/E$/, '');
+}
+function simil(a, b) {
+  var A = a.replace(/ /g, ''), B = b.replace(/ /g, '');
+  if (!A || !B) return 0;
+  if (A === B) return 1;
+  var s1 = 1 - lev(A, B) / Math.max(A.length, B.length), pa = phon(a), pb = phon(b), s2 = pa && pb ? 1 - lev(pa, pb) / Math.max(pa.length, pb.length) : 0;
+  return Math.max(s1, s2 - 0.03);
+}
+function marqueProche(textes) {
+  var I = indexSaisie(), best = null;
+  textes.forEach(function (t) {
+    var q = norm(t); if (!q) return;
+    I.m.forEach(function (e) { if (Math.abs(e.k.length - q.length) > 6) return; var s = simil(q, e.k) + Math.min(0.04, Math.log(1 + e.n) * 0.01); if (!best || s > best.s) best = { e: e, s: s, brut: t }; });
+  });
+  return best && best.s >= 0.72 ? best : null;
+}
+function unites(t) {
+  // 1.9 : « 500 grammes » -> 500 g · kilos/kilogrammes -> kg · millilitres -> ml · centilitres -> cl · litres -> L
+  var NB = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
+  t = String(t || '').replace(/\b(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?=(kilo|kilogramme|gramme|litre|millilitre|centilitre)s?\b)/gi, function (m, w) { return NB[w.toLowerCase()] + ' '; })
+    .replace(/(\d+)\s*(kilos?|kilogrammes?|kg|litres?|l)\s+et\s+demi\b/gi, function (m, n, u) { return n + ',5 ' + u; })
+    .replace(/\bdemi[- ]?(litre|kilo)s?\b/gi, function (m, u) { return '0,5 ' + u; });
+  return t.replace(/(\d)\s*(?:kilogrammes?|kilos?|kg)(?![a-z])/gi, '$1 kg').replace(/(\d)\s*(?:grammes?|grs?|g)(?![a-z])/gi, '$1 g').replace(/(\d)\s*(?:millilitres?|ml)(?![a-z])/gi, '$1 ml')
+    .replace(/(\d)\s*(?:centilitres?|cl)(?![a-z])/gi, '$1 cl').replace(/(\d)\s*(?:litres?|l)(?![a-z'’])/gi, '$1 L').replace(/(\d) virgule (\d)/gi, '$1,$2').replace(/\s+/g, ' ').trim();
+}
+function arreterDictee() { if (DICTEE) { try { DICTEE.abort(); } catch (e) {} DICTEE = null; } document.querySelectorAll('.micro.ecoute').forEach(function (x) { x.classList.remove('ecoute'); }); }
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-dicter]'); if (!b || !FORM || !RECO) return;
+  var quoi = b.getAttribute('data-dicter');
+  if (b.classList.contains('ecoute')) { arreterDictee(); return; }
+  arreterDictee();
+  var r = new RECO(); DICTEE = r;
+  r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+  b.classList.add('ecoute'); toast(quoi === 'marque' ? 'Dites la marque…' : 'Dites le produit, ex. « flocons d\'avoine 500 grammes »', 3500);
+  r.onresult = function (e) {
+    var alts = []; for (var i = 0; i < e.results[0].length; i++) alts.push(e.results[0][i].transcript);
+    if (quoi === 'marque') {
+      var p = marqueProche(alts), brut = alts[0].trim();
+      $('pMarque').value = p ? p.e.v : brut; FORM.marque = $('pMarque').value; majDenoms(); dessinerAnalyses();
+      if (p && norm(p.e.v) !== norm(brut)) {
+        $('sgMarque').insertAdjacentHTML('afterbegin', '<button class="puce" data-garder="' + esc(brut) + '" style="cursor:pointer;border-style:dashed">Garder « ' + esc(brut) + ' »</button>');
+        toast('Compris « ' + brut + ' » → ' + p.e.v, 3500);
+      } else if (!p) toast('Marque inconnue : « ' + brut + ' » (corrigez si besoin)', 3500);
+    } else {
+      var t = unites(alts[0]); t = t.charAt(0).toUpperCase() + t.slice(1);
+      var c = $('pDenom'); c.value = (c.value.trim() && !/^\s*$/.test(c.value) && c.value.trim().length < 4 ? c.value.trim() + ' ' : '') + t;
+      c.dispatchEvent(new Event('input')); c.dispatchEvent(new Event('change')); FORM.matChoix = false; dessinerAnalyses();
+    }
+  };
+  r.onerror = function (e) {
+    toast(e.error === 'not-allowed' ? 'Micro refusé : autorisez le micro pour ce site.' : (e.error === 'network' ? 'Dictée indisponible sans réseau : utilisez le micro du clavier.' : (e.error === 'no-speech' ? 'Rien entendu, réessayez.' : 'Dictée impossible (' + e.error + ').')), 3500);
+  };
+  r.onend = function () { b.classList.remove('ecoute'); if (DICTEE === r) DICTEE = null; };
+  try { r.start(); } catch (err) { b.classList.remove('ecoute'); toast('Dictée impossible : ' + err.message); }
+});
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-garder]'); if (!b || !FORM) return;
+  $('pMarque').value = b.getAttribute('data-garder'); FORM.marque = $('pMarque').value; majDenoms(); dessinerAnalyses();
+});
+
+/* Open Food Facts : code inconnu de la base, seulement s'il y a du réseau ; seul le code-barres est envoyé */
+function chercherOFF(code) {
+  var k = cleCode(code); if (!k || codeMagasin(k) || !navigator.onLine || !window.fetch) return;
+  var id = FORM.id, ean = k.replace(/^0+(?=\d{8,13}$)/, '');
+  var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
+  fetch('https://world.openfoodfacts.org/api/v2/product/' + ean + '.json?fields=product_name_fr,product_name,generic_name_fr,brands,quantity', ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || j.status !== 1 || !j.product || !FORM || FORM.id !== id) return;
+      var p = j.product, nom = (p.product_name_fr || p.product_name || p.generic_name_fr || '').trim(), mq = String(p.brands || '').split(',')[0].trim();
+      if (!nom && !mq) return;
+      var q = String(p.quantity || '').replace(/\s*(℮|\be)\s*$/i, '').trim();
+      if (!$('pMarque').value.trim() && mq) { var pr = marqueProche([mq]); $('pMarque').value = pr && pr.s >= 0.9 ? pr.e.v : mq; FORM.marque = $('pMarque').value; }
+      if (!$('pDenom').value.trim() && nom) { $('pDenom').value = nom + (q && nom.indexOf(q) < 0 ? ' ' + q : ''); $('pDenom').dispatchEvent(new Event('input')); $('pDenom').dispatchEvent(new Event('change')); FORM.denom = $('pDenom').value; }
+      FORM.off = true; dessinerFiche(); majDenoms(); dessinerAnalyses();
+      toast('Trouvé sur Open Food Facts : vérifiez marque et nom.', 3500);
+    }).catch(function () {});
 }
 function compatible(col) {
   var m = FORM && FORM.matrice ? matriceDe(FORM.matrice) : null;
@@ -1598,20 +1765,31 @@ function dessinerMatrice() {
   var z = $('prodMatrice');
   if (!matrices().length) { z.style.display = 'none'; return; }
   z.style.display = 'flex';
-  var m = FORM.matrice ? matriceDe(FORM.matrice) : null, h = '';
-  if (m && !FORM.matOuvert) {
+  var m = FORM.matrice ? matriceDe(FORM.matrice) : null, h = '', connu = infoConnu(), lc = classerMatrices(), ail = FORM.matChoix ? null : meilleurAilleurs(lc.length ? lc[0].s : 0);
+  var hAil = ail ? '<div class="ailleurs"><span style="font-size:14px">Ce produit correspond plutôt à <b>' + esc(ail.pl.feuille) + '</b> · ' + esc(titreCourt(ail.m.n)) + '</span><button data-passer="' + ail.i + '|' + esc(ail.m.n) + '">Ranger dans ' + esc(ail.pl.feuille.split(' ')[0]) + '</button></div>' : '';
+  if (!m && FORM.matChoix && !FORM.matOuvert) {
     h = '<div class="entre"><span class="sur" style="color:var(--mute)">Matrice</span><button class="lien" data-mat-changer="1">changer</button></div>' +
-        '<b style="font-size:17px">' + esc(m.n) + '</b><span class="muet" style="font-size:13px">' + (FORM.matChoix ? 'choisie par vous' : 'reconnue d\'après la dénomination') + (m.fx ? ' · FoodEx2 ' + esc(m.fx) : '') + '</span>';
+        '<b style="font-size:17px">À classer au bureau</b><span class="muet" style="font-size:13px">Aucune matrice du planning ne correspond : le produit arrivera dans Excel avec la mention « Matrice à classer ».</span>' + hAil;
+  } else if (m && !FORM.matOuvert) {
+    var ind = FORM.matChoix ? '<span class="indice sur">Choisie par vous</span>' : (FORM.matSur ? '<span class="indice sur">Reconnu</span>' : (connu ? '<span class="indice prob">Probable · produit déjà prélevé</span>' : '<span class="indice prob">Probable : vérifiez</span>'));
+    h = '<div class="entre"><span class="sur" style="color:var(--mute)">Matrice</span><button class="lien" data-mat-changer="1">changer</button></div>' +
+        '<b style="font-size:17px">' + esc(titreCourt(m.n)) + '</b>' + (titreCourt(m.n) !== m.n ? '<span class="muet" style="font-size:12.5px">' + esc(m.n) + '</span>' : '') +
+        '<div class="rangee" style="gap:6px;flex-wrap:wrap;align-items:center">' + ind + (m.fx ? '<span class="muet" style="font-size:13px">FoodEx2 ' + esc(m.fx) + '</span>' : '') + '</div>' + texteConnu(connu) + hAil;
     var b = bilan(), restes = {}, aussi = [];
     b.reste.forEach(function (x) { restes[x.a.col] = x.r; });
     m.a.forEach(function (x) { var a = PACK.analyses.filter(function (y) { return y.col === x[0]; })[0]; if (a && restes[a.col] > 0 && !(FORM.ana[a.col] > 0)) aussi.push(a); });
     if (aussi.length) h += '<span class="muet" style="font-size:13px;margin-top:4px">Peut aussi servir pour :</span><div class="puces" style="gap:6px">' + aussi.map(function (a) { return '<button class="puce lab" style="--c:' + couleurLabo(a.labo) + ';font-size:13px;padding:5px 10px;cursor:pointer" data-ana="' + a.col + '">+ ' + esc(a.nom.length > 26 ? a.nom.slice(0, 24) + '…' : a.nom) + ' · ' + restes[a.col] + '</button>'; }).join('') + '</div>';
   } else {
-    var l = classerMatrices();
+    var l = lc, nTop = FORM.denom && l.length > 4 ? 3 : l.length;
+    function bouton(x, i) {
+      var c = titreCourt(x.m.n);
+      return '<button class="matbtn' + (FORM.matrice === x.m.n ? ' ok' : '') + '" data-mat="' + esc(x.m.n) + '">' + (i === 0 && FORM.denom && x.s >= 0.5 ? '<span class="conf">Le plus proche</span>' : '') + '<b>' + esc(c) + '</b>' + (c !== x.m.n ? '<small>' + esc(x.m.n) + '</small>' : '') + '</button>';
+    }
     h = '<div class="entre"><span class="sur" style="color:var(--brun)">C\'est quelle matrice ?</span>' + (m ? '<button class="lien" data-mat-fermer="1">fermer</button>' : '') + '</div>' +
-        '<span class="muet" style="font-size:13px">Touchez la matrice du planning qui correspond au produit : les analyses non prévues seront grisées.</span>' +
-        '<div class="puces" style="gap:6px">' + l.map(function (x) { return '<button class="puce' + (FORM.matrice === x.m.n ? ' ok' : '') + '" style="cursor:pointer;font-size:14px" data-mat="' + esc(x.m.n) + '">' + esc(x.m.n) + '</button>'; }).join('') +
-        '<button class="puce" style="cursor:pointer;font-size:14px;border-style:dashed" data-mat="">Aucune / je ne sais pas</button></div>';
+        '<span class="indice choix" style="align-self:flex-start">À choisir</span>' + texteConnu(connu) + hAil +
+        '<div class="matchoix">' + l.slice(0, nTop).map(bouton).join('') + '</div>' +
+        (l.length > nTop ? '<details class="autres"><summary>Autres matrices de ' + esc(PACK.feuille.split(' ')[0]) + ' (' + (l.length - nTop) + ')</summary><div class="matchoix">' + l.slice(nTop).map(function (x) { return bouton(x, 9); }).join('') + '</div></details>' : '') +
+        '<button class="puce" style="cursor:pointer;font-size:14px;border-style:dashed;align-self:flex-start;min-height:44px" data-mat="">Aucune : matrice à classer au bureau</button>';
   }
   z.innerHTML = h;
 }
@@ -1620,7 +1798,12 @@ document.addEventListener('click', function (ev) {
   if (!b || !FORM) return;
   if (b.hasAttribute('data-mat-changer')) FORM.matOuvert = true;
   else if (b.hasAttribute('data-mat-fermer')) FORM.matOuvert = false;
-  else { FORM.matrice = b.getAttribute('data-mat'); FORM.matChoix = true; FORM.matAuto = false; FORM.matOuvert = false; }
+  else {
+    FORM.matrice = b.getAttribute('data-mat'); FORM.matChoix = true; FORM.matAuto = false; FORM.matOuvert = false;
+    var MAC = '[Matrice à classer] ';   // 1.9 : visible dans la colonne Remarque de RETOUR TERRAIN
+    FORM.note = String(FORM.note || '').replace(MAC, '');
+    if (!FORM.matrice) FORM.note = MAC + FORM.note;
+  }
   dessinerAnalyses();
 });
 
